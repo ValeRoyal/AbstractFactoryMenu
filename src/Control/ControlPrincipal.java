@@ -5,6 +5,8 @@ import Modelo.FabricaDelMenuGourmet;
 import Modelo.FabricaDelMenuInfantil;
 import Modelo.FabricaDelMenuSaludable;
 import Modelo.FabricaDelMenuVegetariano;
+import Modelo.FabricaInforme;
+import Modelo.FabricaInformeMenu;
 import Modelo.Menu;
 import java.util.Scanner;
 
@@ -66,10 +68,10 @@ public class ControlPrincipal {
         } while (tipomenu < 1 || tipomenu > 4);
 
         Menu menu = new Menu(fabrica);
-        consumirMenu(menu);
+        consumirMenu(menu, tipomenu);
     }
 
-    public void consumirMenu(Menu menu) {
+    public void consumirMenu(Menu menu, int tipomenu) {
 
         boolean entradaConsumida = false;
         boolean platoConsumido = false;
@@ -163,7 +165,28 @@ public class ControlPrincipal {
 
         } while (opcion != 6 && (!entradaConsumida || !platoConsumido || !bebidaConsumida || !postreConsumido));
 
-        System.out.println("\nHas terminado tu menu.\nGracias por visitarnos. Espero el menu haya sido de su agrado querido cliente.");
+        System.out.println("\nHas terminado tu menu.");
+        generarInforme(tipomenu);
+    }
+
+    private void generarInforme(int tipo) {
+        String nombreMenu = switch (tipo) {
+            case 1 -> "Infantil";
+            case 2 -> "Saludable";
+            case 3 -> "Vegetariano";
+            case 4 -> "Gourmet";
+            default -> "Desconocido";
+        };
+
+        // Uso del Sistema de Generación de Informes Modulares
+        FabricaInforme fabricaInforme = new FabricaInformeMenu("Menu consumido: " + nombreMenu);
+
+        String reporte = fabricaInforme.crearEncabezado().generar() +
+                         fabricaInforme.crearCuerpo().generar() +
+                         fabricaInforme.crearPieDePagina().generar();
+
+        System.out.println("\n--- INFORME GENERADO POR EL SISTEMA MODULAR ---");
+        System.out.println(reporte);
     }
 
 }
